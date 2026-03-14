@@ -1,0 +1,379 @@
+/* =====================================================
+   Layout base
+   Estructura comuna de l'aplicació (sidebar + contingut)
+===================================================== */
+
+/* Sidebar fixa (escriptori): navegació principal */
+.layout-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 280px;
+    height: 100vh;
+    padding: 20px 0;
+    background: #0A253A;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.layout-sidebar__brand {
+    padding: 20px;
+}
+
+.layout-sidebar__logo,
+.layout-brand__logo {
+    height: auto;
+    display: block;
+    width: 100%;
+}
+
+.layout-brand__logo {
+    max-width: 230px;
+    padding: 10px 0;
+}
+
+.layout-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.layout-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.layout-nav__item:hover,
+.layout-nav__item.is-active {
+    background: #FF8719;
+    opacity: 1;
+}
+
+.layout-sidebar__footer {
+    margin-top: auto;
+}
+
+.layout-logout {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    padding: 20px 20px 0;
+    font-size: 18px;
+    font-weight: 700;
+    border-top: 1px solid;
+}
+
+.layout-logout:hover {
+    opacity: 0.7;
+}
+
+/* Àrea principal de contingut (desplaçada per la sidebar) */
+.layout-main {
+    margin-left: 280px;
+    padding: 48px 56px;
+}
+
+/* =====================================================
+   Layout mòbil
+   Topbar + menú lateral desplegable + overlay
+===================================================== */
+
+.layout-topbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #fff;
+    padding: 20px;
+    align-items: center;
+}
+
+.layout-burger {
+    cursor: pointer;
+    border: none;
+    background-color: #fff;
+    margin-top: 10px;
+}
+
+.layout-burger i {
+    font-size: 30px;
+}
+
+.layout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 40;
+}
+
+/* Responsive: en mòbil, el menú es transforma en panell desplaçable */
+@media (max-width: 900px) {
+    .layout-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .layout-sidebar {
+        transform: translateX(-105%);
+        transition: transform 180ms ease;
+        z-index: 50;
+    }
+
+    .layout-main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    body.is-menu-open .layout-sidebar {
+        transform: translateX(0);
+    }
+}
+
+
+/* =====================================================
+   Contingut base
+   Títol, subtítol i CTA principal
+===================================================== */
+
+.layout-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 20px;
+    margin-bottom: 80px;
+}
+
+.layout-header>div:first-of-type {
+    width: 1120px;
+    max-width: 100%;
+}
+
+.layout-title {
+    margin: 0;
+    font-size: 40px;
+}
+
+.layout-subtitle {
+    color: #4B5C68;
+    font-size: 22px;
+}
+
+.layout-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 200px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: #FF8719;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.layout-cta:hover {
+    background: #0a253a;
+    opacity: 1;
+}
+
+/* Contenidor de contingut d'una columna */
+.layout-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    max-width: 750px;
+}
+
+/* Contenidor de contingut amb dues columnes */
+.layout-content-2-col {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    width: 100%;
+    max-width: 1250px;
+}
+
+.layout-content-2-col>div:first-of-type {
+    flex: 2;
+}
+
+/* Responsive: ajustos del header i el contenidor de contingut */
+@media (max-width: 1280px) {
+    .layout-content-2-col {
+        flex-direction: column;
+    }
+
+    .layout-content-2-col>div:first-of-type {
+        width: 100%;
+    }
+}
+
+@media (max-width: 980px) {
+    .layout-header {
+        flex-direction: column;
+        margin-bottom: 40px;
+    }
+
+    .layout-title {
+        font-size: 30px;
+    }
+
+    .layout-subtitle {
+        font-size: 20px;
+    }
+}
+
+
+/* =====================================================
+   UI COMPONENTS
+===================================================== */
+
+/* Alertes / missatges del sistema */
+.layout-alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.layout-alert--success {
+    background: rgba(0, 160, 90, 0.10);
+}
+
+/* Botons */
+.icon-btn {
+    border: 1px solid #d0d0d0;
+    background-color: #fff;
+    border-radius: 6px;
+    width: 36px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.icon-btn--eliminar {
+    color: #f20;
+}
+
+.icon-btn:hover {
+    background-color: var(--secondary);
+    color: #fff;
+    opacity: 1;
+}
+
+.icon-btn--eliminar:hover {
+    background-color: #f20;
+    color: #fff;
+}
+
+.icon-btn.is-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* CTA Videotutorial: vertical i horitzontal */
+.cta__videotutorial {
+    background-color: var(--primary);
+    padding: 20px;
+    color: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 300px;
+    width: 100%;
+}
+
+.cta__videotutorial--horitzontal {
+    background-color: var(--primary);
+    padding: 20px 30px;
+    color: #fff;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.cta__videotutorial-title {
+    line-height: 1.1;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.cta__videotutorial-content {
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.cta__videotutorial-button {
+    background-color: var(--secondary);
+    color: #fff;
+    padding: 10px;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.cta__videotutorial-button:hover {
+    background-color: #fff;
+    color: var(--secondary);
+    opacity: 1;
+}
+
+.cta__videotutorial--horitzontal .cta__videotutorial-button {
+    width: 200px;
+    text-align: center;
+}
+
+/* Responsive: CTA del vídeotutorial */
+@media (max-width: 1280px) {
+    .cta__videotutorial {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .cta__videotutorial-title {
+        font-size: 22px;
+    }
+
+    .cta__videotutorial-content {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .cta__videotutorial--horitzontal {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Mida màxima del vídeo incrustat, per fer-lo responsive */
+.videotutorial-iframe {
+    max-width: 560px;
+}

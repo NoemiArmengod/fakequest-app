@@ -1,0 +1,212 @@
+/* =====================================================
+   Editor d'històries
+===================================================== */
+
+/* =====================================================
+   Capçalera
+   Informació bàsica de la història
+===================================================== */
+
+.story-card {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    align-items: start;
+    background-color: #F5F5F5;
+    padding: 20px;
+    border-radius: 7px;
+}
+
+.story-card__left {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.story-card__right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Responsive per a pantalles mitjanes/petites */
+@media (max-width: 1024px) {
+    .story-card {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card__left {
+        max-width: 320px;
+    }
+}
+
+/* =====================================================
+   Editor
+   Contingut de dilemes i desenllaços
+===================================================== */
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.editor-item {
+    border-radius: 7px;
+    background: #F5F5F5;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.editor-item__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 20px;
+    background: #e3e3e3;
+    cursor: pointer;
+}
+
+/* Elimina l'indicador per defecte de summary (WebKit) */
+.editor-item__summary::-webkit-details-marker {
+    display: none;
+}
+
+.editor-item__summary-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.editor-item__title {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 18px;
+}
+
+.editor-item__thumb {
+    width: 45px;
+    height: 45px;
+    border-radius: 6px;
+    background: #dcdcdc;
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+
+.editor-item__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.editor-item__thumb-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #cfcfcf;
+}
+
+.editor-item__summary-actions {
+    display: flex;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.editor-item__content {
+    padding: 20px;
+}
+
+/* Opcions de decisió (determinen el camí de la història) */
+
+.choices_intro {
+    margin-bottom: 20px;
+}
+
+.choices_intro span {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.choice {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 25px;
+}
+
+.choice>div {
+    flex: 1;
+}
+
+/* Responsive per a mòbil */
+@media (max-width: 768px) {
+    .choice {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* =====================================================
+   Accions del formulari
+   Desar i publicar
+===================================================== */
+
+.story-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* =====================================================
+   Components UI
+   Inputs, missatges, camps d'imatge
+===================================================== */
+
+/* Estat informatiu de la història (p. ex. esborrany/publicada) */
+.statusStory {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: -10px;
+}
+
+.form__group {
+    margin: 25px 0;
+}
+
+.form__label {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.story-form input,
+.story-form textarea {
+    margin-top: 10px;
+    height: auto;
+}
+
+.image-field {
+    width: 300px;
+}
+
+.image-field__img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+}
+
+.image-field__preview {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

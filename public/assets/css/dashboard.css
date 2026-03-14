@@ -1,0 +1,112 @@
+/* =====================================================
+   Dashboard
+   Llistat d'històries
+===================================================== */
+
+.dashboard-list {
+    display: grid;
+    flex-basis: 1 1;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+}
+
+/* Fila d'història: portada + títol + estat + accions */
+.dashboard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #F5F5F5;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+.dashboard-row__left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-row__image {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.dashboard-row__title {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.dashboard-badge {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.7;
+    margin-left: 8px;
+}
+
+.dashboard-row__actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Responsive per a pantalles mitjanes/petites */
+@media (max-width: 1024px) {
+    .dashboard-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   Modal de confirmació (eliminar història)
+   Es mostra quan l'usuari vol eliminar una història
+===================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal.is-open {
+    display: flex;
+}
+
+/* Suport d'accessibilitat */
+.modal[aria-hidden="true"] {
+    display: none;
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+}
+
+/* Fons enfosquit darrere de la finestra modal */
+.modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* Contingut de la finestra modal */
+.modal__content {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: min(520px, calc(100% - 40px));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal__actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
